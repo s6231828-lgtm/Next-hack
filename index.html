@@ -1,0 +1,154 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Security Check</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      font-family: 'Courier New', monospace;
+      color: #00ff00;
+      overflow: hidden;
+    }
+
+    .terminal {
+      padding: 20px;
+      white-space: pre-line;
+      height: 100vh;
+      overflow-y: auto;
+      font-size: 1.1rem;
+    }
+
+    .glitch {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: repeating-linear-gradient(black, #111 1px, black 3px);
+      mix-blend-mode: difference;
+      pointer-events: none;
+      animation: glitchAnim 0.3s infinite;
+      z-index: 10;
+    }
+
+    @keyframes glitchAnim {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-1px, 2px); }
+      40% { transform: translate(3px, -1px); }
+      60% { transform: translate(-3px, 1px); }
+      80% { transform: translate(2px, -2px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .warning {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255,0,0,0.9);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2rem;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+      z-index: 20;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    .progress {
+      width: 100%;
+      background: #222;
+      height: 10px;
+      margin-top: 10px;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: red;
+      animation: load 8s forwards;
+    }
+
+    @keyframes load {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="terminal" id="terminal">
+  Initializing Security Protocol...
+</div>
+
+<div class="progress">
+  <div class="bar" id="bar"></div>
+</div>
+
+<div class="glitch" id="glitch"></div>
+
+<div class="warning" id="warning">
+  YOUR MOBILE HAS BEEN HACKED<br><br>
+  All data wiped permanently.
+</div>
+
+<audio id="alarm" loop>
+  <source src="https://assets.mixkit.co/sfx/download/mixkit-warning-alarm-buzzer-991.mp3" type="audio/mp3">
+</audio>
+
+<script>
+  const terminal = document.getElementById("terminal");
+  const warning = document.getElementById("warning");
+  const glitch = document.getElementById("glitch");
+  const alarm = document.getElementById("alarm");
+  const commands = [
+    "Booting into safe mode...",
+    "Bypassing firewall...",
+    "Accessing /root...",
+    "Extracting contacts...",
+    "Hijacking camera access...",
+    "Activating GPS tracker...",
+    "Uploading data to remote server...",
+    "Injecting Trojan payload...",
+    "Wiping internal storage...",
+    "Finalizing hack..."
+  ];
+
+  async function typeCommands() {
+    for (let i = 0; i < commands.length; i++) {
+      terminal.innerHTML += `\n> ${commands[i]}`;
+      terminal.scrollTop = terminal.scrollHeight;
+      navigator.vibrate(100);
+      await new Promise(r => setTimeout(r, 1000));
+    }
+
+    setTimeout(() => {
+      alarm.play();
+      navigator.vibrate([300, 200, 300, 200, 500]);
+      glitch.style.display = 'block';
+      warning.style.display = 'flex';
+    }, 2000);
+  }
+
+  typeCommands();
+
+  // Prevent back button
+  history.pushState(null, null, location.href);
+  window.onpopstate = function () {
+    history.go(1);
+  };
+</script>
+
+</body>
+</html>
